@@ -1,0 +1,6 @@
+{
+  "name": "دفاع از جهان دانش",
+  "description": "بازی ماجراجویی و نقش‌آفرینی پیکسلی دوبعدی Top-Down با سه منطقه متصل، مأموریت‌های داستانی، معماها و چالش‌های آموزشی.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,47 @@
+import { InteriorPuzzleDef } from '../../game/data/types';
+
+export const INTERIOR_PUZZLES: Record<string, InteriorPuzzleDef> = {
+  puzzle_homeowner_keypad: {
+    id: 'puzzle_homeowner_keypad',
+    type: 'keypad',
+    title: 'قفل رمزدار اتاق خواب خانه آجری',
+    prompt: 'بر اساس یادداشت‌های صاحب‌خانه که در پذیرایی و آشپزخانه پیدا کردید، رمز سه‌رقمی اتاق خواب چیست؟',
+    hint: 'رقم اول: تعداد گلدان‌های کنار پنجره آشپزخانه (۲). رقم دوم: ساعت قطع شدن برق در یادداشت میز (۴). رقم سوم: شماره طبقه آزمایشگاه در نامه (۸).',
+    solution: '248',
+    rewardCoins: 35,
+    rewardItemId: 'medkit',
+    unlockFlag: 'unlocked_homeowner_bedroom',
+    unlocksDoorId: 'int_door_bedroom',
+    explanation: 'یادداشت‌های صاحب‌خانه رمز ۲۴۸ را نشان می‌دادند. در اتاق خواب باز شد و صندوقچه پنهان در دسترس است!',
+  },
+  puzzle_blue_basement: {
+    id: 'puzzle_blue_basement',
+    type: 'keypad',
+    title: 'قفل دریچه زیرزمین خانه آبی',
+    prompt: 'روی میز مطالعه خانواده رضایی سه نشانه عددی نوشته شده است. کد باز کردن دریچه زیرزمین را وارد کنید:',
+    hint: 'تعداد کتاب‌های آبی روی قفسه (۳)، به اضافه شماره پلاک خانه (۱۲) → رقم‌ها را کنار هم قرار دهید: ۳-۶-۱.',
+    solution: '361',
+    rewardCoins: 40,
+    rewardItemId: 'decoy_chime',
+    unlockFlag: 'unlocked_blue_basement',
+    unlocksDoorId: 'int_door_basement',
+    explanation: 'کد ۳۶۱ صحیح است! دریچه زیرزمین باز شد و سرنخ‌های کارخانه صنعتی در آن پیدا شد.',
+  },
+  puzzle_archive_timeline: {
+    id: 'puzzle_archive_timeline',
+    type: 'timeline',
+    title: 'ترتیب زمانی پرونده خانوادگی شیوع',
+    prompt: 'سه سند پیداشده در خانه بایگانی را به ترتیب درست زمانی (از قدیمی‌ترین به جدیدترین) مرتب کنید:',
+    hint: 'اول مه آلود از سمت کارخانه دیدند، بعد برق بخش‌ها قطع شد، و در نهایت نخستین افراد مبتلا به مرکز درمانی منتقل شدند.',
+    events: [
+      { id: 'ev_transfer', label: 'انتقال نخستین افراد مبتلا به بخش پذیرش مرکز درمانی' },
+      { id: 'ev_fog', label: 'مشاهده مه غلیظ و بوی غیرعادی نزدیک تأسیسات صنعتی' },
+      { id: 'ev_power', label: 'قطع شدن برق و آژیر ایمنی در کارخانه‌های شرق شهر' },
+    ],
+    correctOrder: ['ev_fog', 'ev_power', 'ev_transfer'],
+    rewardCoins: 50,
+    rewardItemId: 'shield_charm',
+    unlockFlag: 'solved_archive_timeline',
+    explanation: 'ترتیب صحیح تأیید شد: مه غیرعادی → قطع برق صنعتی → انتقال مبتلایان به مرکز درمانی!',
+  },
+};
